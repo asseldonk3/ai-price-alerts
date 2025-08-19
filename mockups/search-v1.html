@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Price Alerts - ChatGPT Style Interface</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-top: 60px;
+        }
+        
+        .brand-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .brand-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .brand-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .input-area {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .chat-input {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+        
+        .send-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .conversation-starters {
+            margin-top: 30px;
+        }
+        
+        .starter-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .starter-card:hover {
+            border-color: #667eea;
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .starter-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .starter-card:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .starter-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .starter-text {
+            margin-left: 15px;
+            flex-grow: 1;
+        }
+        
+        .starter-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .starter-example {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .features-row {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: #667eea;
+        }
+        
+        .mic-button {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .mic-button:hover {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 2px;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes bounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container" x-data="{ 
+        query: '',
+        isTyping: false,
+        showStarters: true,
+        setQuery(text) {
+            this.query = text;
+            this.showStarters = false;
+            setTimeout(() => {
+                this.$refs.input.focus();
+            }, 100);
+        },
+        submitQuery() {
+            if(this.query.trim()) {
+                this.isTyping = true;
+                setTimeout(() => {
+                    window.location.href = 'results.html';
+                }, 1500);
+            }
+        }
+    }">
+        <div class="brand-header">
+            <h1><i class="bi bi-robot"></i> PriceAI</h1>
+            <p>Tell me what you're looking for, and I'll track the best deals across the internet</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="ai-badge">
+                <i class="bi bi-cpu"></i> AI-Powered Natural Language Search
+            </div>
+            
+            <div x-show="showStarters" x-transition>
+                <h4 class="mb-4">What would you like me to track for you?</h4>
+                
+                <div class="conversation-starters">
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Find me Air Jordan sneakers in size 40 under $200')">
+                        <div class="starter-icon">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Sneakers & Footwear</div>
+                            <div class="starter-example">"Find me Air Jordan sneakers in size 40 under $200"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Alert me when any OLED TV 55-65 inches drops below $1000')">
+                        <div class="starter-icon">
+                            <i class="bi bi-tv"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Electronics & TVs</div>
+                            <div class="starter-example">"Alert me when any OLED TV 55-65 inches drops below $1000"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Track all gaming laptops with RTX 4060 or better under $1500')">
+                        <div class="starter-icon">
+                            <i class="bi bi-laptop"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Laptops & Computers</div>
+                            <div class="starter-example">"Track all gaming laptops with RTX 4060 or better under $1500"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Monitor organic baby formula prices for 6-12 months')">
+                        <div class="starter-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Baby & Family</div>
+                            <div class="starter-example">"Monitor organic baby formula prices for 6-12 months"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Watch for deals on vintage Rolex watches from the 1970s')">
+                        <div class="starter-icon">
+                            <i class="bi bi-watch"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Luxury & Collectibles</div>
+                            <div class="starter-example">"Watch for deals on vintage Rolex watches from the 1970s"</div>
+                        </div>
+                    </div>
+                    
+                    <div class="starter-card d-flex align-items-center" @click="setQuery('Alert me to sales on Le Creuset Dutch ovens in any color')">
+                        <div class="starter-icon">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <div class="starter-text">
+                            <div class="starter-title">Kitchen & Cookware</div>
+                            <div class="starter-example">"Alert me to sales on Le Creuset Dutch ovens in any color"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div x-show="!showStarters" x-transition>
+                <button @click="showStarters = true" class="btn btn-link text-decoration-none mb-3">
+                    <i class="bi bi-arrow-left"></i> Back to suggestions
+                </button>
+            </div>
+            
+            <div class="input-area">
+                <form @submit.prevent="submitQuery()">
+                    <div class="d-flex align-items-end gap-2">
+                        <div class="flex-grow-1">
+                            <textarea 
+                                x-model="query" 
+                                x-ref="input"
+                                class="form-control chat-input" 
+                                placeholder="Describe what you're looking for in your own words..."
+                                rows="2"
+                                @input="showStarters = false"
+                                @keydown.enter.prevent="if(!$event.shiftKey) submitQuery()"
+                            ></textarea>
+                        </div>
+                        <button type="button" class="btn mic-button" title="Voice input">
+                            <i class="bi bi-mic-fill"></i>
+                        </button>
+                        <button type="submit" class="btn send-button">
+                            <i class="bi bi-send-fill"></i> Track
+                        </button>
+                    </div>
+                </form>
+                
+                <div x-show="isTyping" x-transition class="typing-indicator mt-3">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <small class="ms-2 text-muted">AI is analyzing your request...</small>
+                </div>
+            </div>
+            
+            <div class="features-row row" x-show="showStarters">
+                <div class="col-md-3 feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-magic"></i>
+                    </div>
+                    <h6>Smart Understanding</h6>
+                    <small class="text-muted">Understands natural language and context</small>
+                </div>
+                <div class="col-md-3 feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-collection"></i>
+                    </div>
+                    <h6>Track Categories</h6>
+                    <small class="text-muted">Monitor entire product categories, not just one item</small>
+                </div>
+                <div class="col-md-3 feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-down"></i>
+                    </div>
+                    <h6>Price Intelligence</h6>
+                    <small class="text-muted">Get alerts on the best deals automatically</small>
+                </div>
+                <div class="col-md-3 feature-item">
+                    <div class="feature-icon">
+                        <i class="bi bi-bell"></i>
+                    </div>
+                    <h6>Smart Alerts</h6>
+                    <small class="text-muted">Only get notified about meaningful price drops</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="index.html" class="btn btn-light">
+                <i class="bi bi-arrow-left"></i> Back to Mockups
+            </a>
+        </div>
+    </div>
+</body>
+</html>

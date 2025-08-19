@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Price Alerts - Natural Language Search</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .logo-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .logo-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 20px 30px;
+            color: white;
+        }
+        
+        .chat-header h5 {
+            margin: 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ai-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .chat-body {
+            padding: 40px 30px;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .welcome-message h3 {
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-message p {
+            color: #6b7280;
+            font-size: 1.05rem;
+        }
+        
+        .starter-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .starter-card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .starter-card:hover {
+            background: #f3f4f6;
+            border-color: #6366f1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+        
+        .starter-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .starter-card:hover:before {
+            opacity: 1;
+        }
+        
+        .starter-card .category {
+            font-size: 0.85rem;
+            color: #6366f1;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .starter-card .example {
+            color: #374151;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .starter-card i {
+            float: right;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+        
+        .input-section {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .input-field {
+            flex: 1;
+            position: relative;
+        }
+        
+        .input-field input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .input-field input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .input-field input::placeholder {
+            color: #9ca3af;
+        }
+        
+        .send-btn {
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        .input-hints {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .input-hints span {
+            background: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #e5e7eb;
+            margin-right: 8px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .features-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .feature {
+            text-align: center;
+            color: #6b7280;
+        }
+        
+        .feature i {
+            font-size: 1.5rem;
+            color: #6366f1;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <h1><i class="bi bi-lightning-charge-fill"></i> AI Price Alerts</h1>
+            <p>Describe what you want. We'll monitor everything that matches.</p>
+        </div>
+        
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <h5>
+                    <i class="bi bi-robot"></i>
+                    AI Shopping Assistant
+                    <span class="ai-badge">Powered by AI</span>
+                </h5>
+            </div>
+            
+            <!-- Chat Body -->
+            <div class="chat-body">
+                <!-- Welcome Message -->
+                <div class="welcome-message">
+                    <h3>What would you like to track?</h3>
+                    <p>Describe any product in your own words. I'll find and monitor all matching items.</p>
+                </div>
+                
+                <!-- Starter Cards -->
+                <div class="starter-cards">
+                    <div class="starter-card" onclick="fillInput('Air Jordan sneakers size 40 under $200')">
+                        <div class="category">Footwear</div>
+                        <p class="example">Air Jordan sneakers size 40 under $200</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                    
+                    <div class="starter-card" onclick="fillInput('OLED TV 55-65 inches under $1000')">
+                        <div class="category">Electronics</div>
+                        <p class="example">OLED TV 55-65 inches under $1000</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                    
+                    <div class="starter-card" onclick="fillInput('Gaming laptop with RTX 4060 under $1500')">
+                        <div class="category">Computers</div>
+                        <p class="example">Gaming laptop with RTX 4060 under $1500</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                    
+                    <div class="starter-card" onclick="fillInput('Organic baby formula 6-12 months')">
+                        <div class="category">Baby Products</div>
+                        <p class="example">Organic baby formula 6-12 months</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                    
+                    <div class="starter-card" onclick="fillInput('Vintage Rolex from the 1970s')">
+                        <div class="category">Luxury</div>
+                        <p class="example">Vintage Rolex from the 1970s</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                    
+                    <div class="starter-card" onclick="fillInput('Le Creuset Dutch oven any color')">
+                        <div class="category">Kitchen</div>
+                        <p class="example">Le Creuset Dutch oven any color</p>
+                        <i class="bi bi-arrow-right-short"></i>
+                    </div>
+                </div>
+                
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <div class="input-field">
+                            <input type="text" 
+                                   id="searchInput" 
+                                   placeholder="Describe what you're looking for..."
+                                   onkeypress="if(event.key === 'Enter') search()">
+                        </div>
+                        <button class="send-btn" onclick="search()">
+                            <i class="bi bi-search"></i>
+                            Search
+                        </button>
+                    </div>
+                    <div class="input-hints">
+                        <span>💡 Be specific about size</span>
+                        <span>💰 Include price range</span>
+                        <span>🎨 Mention colors</span>
+                        <span>📦 Add brand names</span>
+                    </div>
+                </div>
+                
+                <!-- Features Row -->
+                <div class="features-row">
+                    <div class="feature">
+                        <i class="bi bi-globe"></i>
+                        <p>50+ Stores</p>
+                    </div>
+                    <div class="feature">
+                        <i class="bi bi-bell"></i>
+                        <p>Instant Alerts</p>
+                    </div>
+                    <div class="feature">
+                        <i class="bi bi-graph-down"></i>
+                        <p>Price Tracking</p>
+                    </div>
+                    <div class="feature">
+                        <i class="bi bi-shield-check"></i>
+                        <p>Deal Validation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function fillInput(text) {
+            document.getElementById('searchInput').value = text;
+            document.getElementById('searchInput').focus();
+        }
+        
+        function search() {
+            const input = document.getElementById('searchInput').value;
+            if (input.trim()) {
+                // Redirect to results page
+                window.location.href = 'results-page.html?q=' + encodeURIComponent(input);
+            }
+        }
+    </script>
+</body>
+</html>

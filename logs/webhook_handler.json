@@ -1,0 +1,114 @@
+[
+  {
+    "timestamp": "2025-08-19T09:10:49.871338",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T09:11:27.445714",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T09:22:51.644831",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T09:53:04.262694",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T10:04:30.474441",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T10:05:02.424633",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  },
+  {
+    "timestamp": "2025-08-19T10:05:13.712665",
+    "session_id": "ff00f798-48ca-4264-a802-01573a499f66",
+    "hook_event": "",
+    "verbose_mode": true,
+    "summary": "",
+    "project": "AI price alerts",
+    "debug": {
+      "event_name": "",
+      "has_transcript": true,
+      "conversation_count": 0,
+      "tool_calls_count": 0,
+      "summary_length": 0,
+      "verbose_mode": true
+    }
+  }
+]
